@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), 'public', 'scene', 'cameras.json')
 
 FOV = 30.0                      # vertical, degrees
-TARGET = [0.0, -0.25, 0.0]
+TARGET = [0.0, 0.35, 0.0]
 LIFT = 0.65 / 13.5              # camera height above the target per unit of distance
 FIT = {'minDist': 13.5, 'minWidth': 7.4}
 PORTRAIT_ASPECT = 390 / 844

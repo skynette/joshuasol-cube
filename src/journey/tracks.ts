@@ -7,6 +7,8 @@ export type SectionId = (typeof SECTIONS)[number];
 export type Layout = "landscape" | "portrait";
 export type Vec3 = [number, number, number];
 export type Target = Vec3 | { anchor: string };
+/** An anchor resolves to a world position plus, optionally, a fit factor: the anchor box's height over the cube's. */
+export type Resolved = Vec3 | [number, number, number, number];
 
 export type Pose = { pos: Vec3; scale: number; rot: Vec3; explode: number; solve: number; lid: number; boxOpacity: number };
 export type Key = { g: number; at: Target; scale: number; rot: Vec3; explode?: number; solve?: number; lid?: number; boxOpacity?: number };
@@ -16,6 +18,8 @@ const IN_BOX: Vec3 = [0, -0.62, 0]; // cube centre inside the open box on the pl
 const SQUARE: Vec3 = [0, 0, 0]; // inside the box the cube sits square: any turn pokes a corner through a wall
 const VIEW: Vec3 = [0.42, -0.62, 0]; // the classic three-quarter view
 const TURN = (x: number, y: number, z = 0): Vec3 => [VIEW[0] + x, VIEW[1] + y, VIEW[2] + z];
+// on the desk the photo looks down at ~26°, so the live cube tips its top toward the camera to match
+const DESK_ROT: Vec3 = [0.62, 2 * Math.PI - 0.5, 0];
 
 const landscape: Key[] = [
   // hero: lid lifts, the cube rises out, the box sinks away
@@ -25,41 +29,43 @@ const landscape: Key[] = [
   { g: 1, at: [1.9, 0, 0], scale: 1, rot: TURN(0, 1.2), boxOpacity: 0 },
   // pieces: apart and back
   { g: 1.15, at: [1.9, 0, 0], scale: 1, rot: TURN(0, 1.4), explode: 0 },
-  { g: 1.45, at: [1.9, 0, 0], scale: 1.05, rot: TURN(0.2, 2.0), explode: 1 },
-  { g: 1.6, at: [1.9, 0, 0], scale: 1.05, rot: TURN(0.2, 2.3), explode: 1 },
+  { g: 1.45, at: [1.9, 0, 0], scale: 0.82, rot: TURN(0.2, 2.0), explode: 1 },
+  { g: 1.6, at: [1.9, 0, 0], scale: 0.82, rot: TURN(0.2, 2.3), explode: 1 },
   { g: 1.9, at: [1.9, 0, 0], scale: 1, rot: TURN(0, 2.9), explode: 0 },
   // solve: across to the left, scramble then solve
   { g: 2.05, at: [-1.9, 0, 0], scale: 1, rot: TURN(0, 2 * Math.PI), solve: 0 },
-  { g: 2.95, at: [-1.9, 0, 0], scale: 1, rot: TURN(0, 2 * Math.PI + 0.6), solve: 1 },
+  { g: 2.66, at: [-1.9, 0, 0], scale: 1, rot: TURN(0, 2 * Math.PI + 0.45), solve: 1 },
+  { g: 2.95, at: [-1.9, 0, 0], scale: 1, rot: TURN(0, 2 * Math.PI + 0.6) },
   // range: shrink into its slot in the lineup
   { g: 3.1, at: [-0.6, -0.4, 0], scale: 0.7, rot: TURN(0, 2 * Math.PI + 0.3) },
-  { g: 3.4, at: { anchor: "slot-c3" }, scale: 0.36, rot: TURN(0, 2 * Math.PI) },
-  { g: 3.9, at: { anchor: "slot-c3" }, scale: 0.36, rot: TURN(0, 2 * Math.PI) },
+  { g: 3.4, at: { anchor: "slot-c3" }, scale: 0.82, rot: TURN(0, 2 * Math.PI) },
+  { g: 3.9, at: { anchor: "slot-c3" }, scale: 0.82, rot: TURN(0, 2 * Math.PI) },
   // finishes: back up to full size
-  { g: 4.25, at: { anchor: "finish-stage" }, scale: 0.95, rot: TURN(0, 2 * Math.PI) },
-  { g: 4.85, at: { anchor: "finish-stage" }, scale: 0.95, rot: TURN(0, 2 * Math.PI + 0.4) },
+  { g: 4.25, at: { anchor: "finish-stage" }, scale: 1, rot: TURN(0, 2 * Math.PI) },
+  { g: 4.85, at: { anchor: "finish-stage" }, scale: 1, rot: TURN(0, 2 * Math.PI + 0.4) },
   // desk: onto the oak
-  { g: 5.25, at: { anchor: "desk-spot" }, scale: 0.42, rot: [0.3, 2 * Math.PI - 0.5, 0] },
-  { g: 5.85, at: { anchor: "desk-spot" }, scale: 0.42, rot: [0.3, 2 * Math.PI - 0.5, 0] },
+  { g: 5.25, at: { anchor: "desk-spot" }, scale: 1, rot: DESK_ROT },
+  { g: 5.85, at: { anchor: "desk-spot" }, scale: 1, rot: DESK_ROT },
   // buy: rests beside the picker
-  { g: 6.3, at: { anchor: "buy-stage" }, scale: 0.6, rot: TURN(0, 2 * Math.PI) },
-  { g: 7, at: { anchor: "buy-stage" }, scale: 0.6, rot: TURN(0, 2 * Math.PI + 0.5) },
+  { g: 6.3, at: { anchor: "buy-stage" }, scale: 1, rot: TURN(0, 2 * Math.PI) },
+  { g: 7, at: { anchor: "buy-stage" }, scale: 1, rot: TURN(0, 2 * Math.PI + 0.5) },
 ];
 
 // Portrait: copy sits under the cube, so the cube keeps to the upper half and stays smaller.
 const portrait: Key[] = landscape.map((k) => {
-  if (!Array.isArray(k.at)) return { ...k, scale: k.scale * 0.9 };
+  if (!Array.isArray(k.at)) return k;
   const [, y, z] = k.at;
   const upper = k.g >= 1 && k.g < 3.1; // pieces + solve: cube above the copy
-  return { ...k, at: [0, upper ? 1.3 : y, z], scale: k.scale * (upper ? 0.72 : 0.85) };
+  return { ...k, at: [0, upper ? 2.6 : y, z], scale: k.scale * (upper ? 0.92 : 0.85) };
 });
 
 export const TRACKS: Record<Layout, Key[]> = { landscape, portrait };
 
-type Resolve = (anchor: string) => Vec3;
+type Resolve = (anchor: string) => Resolved;
 const FIELDS = ["explode", "solve", "lid", "boxOpacity"] as const;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const at = (t: Target, resolve: Resolve): Vec3 => (Array.isArray(t) ? t : resolve(t.anchor));
+const at = (t: Target, resolve: Resolve): Resolved => (Array.isArray(t) ? t : resolve(t.anchor));
+const fit = (r: Resolved) => (r.length === 4 ? r[3] : 1);
 
 // Each key's optional fields carry forward from the previous key.
 const filled = new Map<Key[], Required<Key>[]>();
@@ -86,7 +92,7 @@ export function poseAt(g: number, layout: Layout, resolve: Resolve): Pose {
   const pa = at(a.at, resolve), pb = at(b.at, resolve);
   const pose: Pose = {
     pos: [lerp(pa[0], pb[0], t), lerp(pa[1], pb[1], t), lerp(pa[2], pb[2], t)],
-    scale: lerp(a.scale, b.scale, t),
+    scale: lerp(a.scale * fit(pa), b.scale * fit(pb), t),
     rot: [lerp(a.rot[0], b.rot[0], t), lerp(a.rot[1], b.rot[1], t), lerp(a.rot[2], b.rot[2], t)],
     explode: 0, solve: 0, lid: 0, boxOpacity: 0,
   };

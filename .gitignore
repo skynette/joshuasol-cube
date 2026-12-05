@@ -47,3 +47,4 @@ next-env.d.ts
 /blender/tmp/
 *.blend1
 __pycache__/
+/shots/

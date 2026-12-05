@@ -122,6 +122,7 @@ if want('env'):
 
 if want('cameras'):
     import camspec
-    with open(os.path.join(PUBLIC, 'scene', 'cameras.json'), 'w') as f:
-        json.dump(camspec.load_partial(), f, indent=2)
+    data = camspec.load_partial()  # read before opening for write: 'w' truncates the file
+    with open(camspec.OUT, 'w') as f:
+        json.dump(data, f, indent=2)
     print('CAMERAS written (deskSpot is filled in by render_stills.py)', flush=True)
