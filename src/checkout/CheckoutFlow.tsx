@@ -41,12 +41,13 @@ function readSaved(): Saved {
 
 export function CheckoutFlow() {
   const { lines, dispatch, ready } = useBag();
-  const [saved, setSaved] = useState<Saved | null>(null);
+  // Read on the client's first render. The output matches the static HTML anyway: nothing but the
+  // loading shell renders until the bag has hydrated.
+  const [saved, setSaved] = useState<Saved | null>(() => (typeof window === "undefined" ? null : readSaved()));
   const [order, setOrder] = useState<Order | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
-  useEffect(() => setSaved(readSaved()), []);
   useEffect(() => {
     if (!saved) return;
     try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* storage off: the flow still works for this visit */ }
