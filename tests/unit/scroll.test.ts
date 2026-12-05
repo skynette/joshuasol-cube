@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { gFromScroll, type Bounds } from "@/journey/scroll";
+import { gFromScroll, entryFrom, scrollForG, type Bounds } from "@/journey/scroll";
 import { cameraFor } from "@/journey/camera";
 import { poseAt } from "@/journey/tracks";
 import cams from "../../public/scene/cameras.json";
@@ -9,6 +9,27 @@ const B: Bounds = [
   { start: 2000, end: 4000 },
   { start: 4000, end: 7000 },
 ];
+
+describe("entryFrom", () => {
+  it("runs from 0 with the section top at the viewport bottom to 1 with it at the top", () => {
+    expect(entryFrom(0, 800, 1000)).toBe(0);
+    expect(entryFrom(200, 800, 1000)).toBe(0);
+    expect(entryFrom(600, 800, 1000)).toBeCloseTo(0.5);
+    expect(entryFrom(1000, 800, 1000)).toBe(1);
+    expect(entryFrom(5000, 800, 1000)).toBe(1);
+  });
+});
+
+describe("scrollForG", () => {
+  it("is the inverse of gFromScroll", () => {
+    for (const g of [0, 0.5, 1, 1.25, 2.9]) expect(gFromScroll(scrollForG(g, B), B)).toBeCloseTo(g);
+    expect(scrollForG(1.5, B)).toBe(3000);
+  });
+  it("clamps to the page", () => {
+    expect(scrollForG(-1, B)).toBe(0);
+    expect(scrollForG(99, B)).toBe(7000);
+  });
+});
 
 describe("gFromScroll", () => {
   it("maps each section's top-to-next-top span onto index + progress", () => {

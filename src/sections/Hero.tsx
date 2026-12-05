@@ -2,7 +2,7 @@ import s from "./sections.module.css";
 
 export function Hero() {
   return (
-    <section data-section="hero" id="top" className={s.section} style={{ ["--h" as string]: "220vh" }} aria-labelledby="hero-title">
+    <section data-section="hero" id="top" className={`${s.section} ${s.heroSection}`} style={{ ["--h" as string]: "220vh" }} aria-labelledby="hero-title">
       <div className={s.sticky}>
         <picture className={s.poster} data-testid="hero-poster">
           <source media="(orientation: portrait)" srcSet="/stills/poster-hero-portrait.webp" width={1080} height={2338} />

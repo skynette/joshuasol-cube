@@ -19,7 +19,7 @@ export function Range() {
   return (
     <section data-section="range" id="range" className={s.section} style={{ ["--h" as string]: "220vh" }} aria-labelledby="range-title">
       <div className={`${s.sticky} ${s.rangeWrap}`} data-focused={p ? "" : undefined}>
-        <header className={s.rangeHead} data-in="0.0,0.12" inert={!!p}>
+        <header className={s.rangeHead} data-in="0.35,0.85" inert={!!p}>
           <h2 id="range-title" className={s.h2}>The whole range.</h2>
           <p className={s.p}>Eight puzzles, one plastic, one feel. Tap one to look closer.</p>
         </header>

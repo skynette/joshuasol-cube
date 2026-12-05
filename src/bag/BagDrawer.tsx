@@ -30,7 +30,7 @@ export function BagDrawer() {
 
   const sub = subtotalCents(lines);
   return (
-    <dialog ref={ref} className={s.drawer} aria-labelledby="bag-title" onClose={() => setOpen(false)}
+    <dialog ref={ref} data-lenis-prevent className={s.drawer} aria-labelledby="bag-title" onClose={() => setOpen(false)}
       onClick={(e) => { if (e.target === ref.current) setOpen(false); }}>
       <div className={s.inner}>
         <header className={s.head}>

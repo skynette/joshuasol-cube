@@ -21,3 +21,6 @@ a { color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 99px; text-decoration: none; }
 .skip:focus { top: 12px; }
+
+/* live mode keeps the visitor's place itself (by journey position); browser scroll anchoring would fight it */
+html[data-mode="live"] { overflow-anchor: none; }

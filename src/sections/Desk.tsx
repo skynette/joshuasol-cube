@@ -15,7 +15,7 @@ export function Desk() {
             <div className={s.deskShadow} />
           </div>
         </div>
-        <div className={s.deskCopy} data-in="0.05,0.2" data-out="0.65,0.85">
+        <div className={s.deskCopy} data-in="0.35,0.85" data-out="0.65,0.85">
           <h2 id="desk-title" className={s.h2}>Made for your desk.</h2>
           <p className={s.p}>It looks good next to your coffee, and it&apos;s better in your hands than your phone is.</p>
         </div>

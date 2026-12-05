@@ -12,6 +12,11 @@ export default function CheckoutPage() {
       <a href="#main" className="skip">Skip to checkout</a>
       <header className={s.header}>
         <Link href="/" className={s.mark}>joshuasol</Link>
+        <nav aria-label="Store" className={s.nav}>
+          <Link href="/#range">Range</Link>
+          <Link href="/#finishes">Finishes</Link>
+          <Link href="/#buy">Buy</Link>
+        </nav>
         <BagButton />
       </header>
       <main id="main" className={s.main}>
