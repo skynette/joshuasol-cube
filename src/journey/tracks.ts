@@ -13,13 +13,14 @@ export type Key = { g: number; at: Target; scale: number; rot: Vec3; explode?: n
 
 const G_MAX = SECTIONS.length;
 const IN_BOX: Vec3 = [0, -0.62, 0]; // cube centre inside the open box on the plinth (hero.glb)
+const SQUARE: Vec3 = [0, 0, 0]; // inside the box the cube sits square: any turn pokes a corner through a wall
 const VIEW: Vec3 = [0.42, -0.62, 0]; // the classic three-quarter view
 const TURN = (x: number, y: number, z = 0): Vec3 => [VIEW[0] + x, VIEW[1] + y, VIEW[2] + z];
 
 const landscape: Key[] = [
   // hero: lid lifts, the cube rises out, the box sinks away
-  { g: 0, at: IN_BOX, scale: 1, rot: TURN(0, 0), explode: 0, solve: 0, lid: 0, boxOpacity: 1 },
-  { g: 0.3, at: IN_BOX, scale: 1, rot: TURN(0, 0), lid: 1 },
+  { g: 0, at: IN_BOX, scale: 1, rot: SQUARE, explode: 0, solve: 0, lid: 0, boxOpacity: 1 },
+  { g: 0.3, at: IN_BOX, scale: 1, rot: SQUARE, lid: 1 },
   { g: 0.7, at: [0, 1.0, 0], scale: 1, rot: TURN(0.1, 0.5), boxOpacity: 0.35 },
   { g: 1, at: [1.9, 0, 0], scale: 1, rot: TURN(0, 1.2), boxOpacity: 0 },
   // pieces: apart and back
