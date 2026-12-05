@@ -55,7 +55,9 @@ export function CheckoutFlow() {
   useEffect(() => {
     if (!saved) return;
     if (firstRender.current) { firstRender.current = false; return; }
-    headingRef.current?.focus();
+    // the new step replaces the old one in place: start it from the top, then move focus without scrolling again
+    window.scrollTo(0, 0);
+    headingRef.current?.focus({ preventScroll: true });
   }, [saved?.step, order]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (order) return <Confirmation order={order} headingRef={headingRef} />;

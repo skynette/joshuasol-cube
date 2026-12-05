@@ -56,7 +56,12 @@
   .split { grid-template-columns: 1fr; align-content: end; }
   .flip .copy { grid-column: auto; grid-row: auto; }
   :global(html[data-mode="live"]) .split .copy { padding-bottom: 4vh; }
+  /* pieces + solve on phones: the cube fills the space left above the copy, whatever the screen height */
+  :global(html[data-mode="live"]) .lift { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; row-gap: 0; }
+  :global(html[data-mode="live"]) .lift .upper { display: block; position: relative; min-height: 0; align-self: stretch; }
+  .upper .anchor { width: auto; height: 62%; max-width: 62%; }
 }
+.upper { display: none; }
 
 /* range */
 .rangeWrap { grid-template-rows: auto 1fr; align-content: center; gap: clamp(16px, 3vh, 40px); padding-top: 72px; padding-bottom: 16px; }

@@ -37,6 +37,8 @@
 .demoBanner span { color: #5c4a12; }
 .card input { background: var(--card); color: var(--muted); cursor: not-allowed; }
 .summary { position: sticky; top: 96px; background: #fff; border-radius: 24px; padding: 28px; border: 1px solid var(--line); }
+/* stacked above the form on phones, it scrolls away with the page instead of covering the fields */
+@media (max-width: 860px) { .summary { position: static; } }
 .summary h2 { font-size: 22px; margin: 0 0 16px; font-weight: 600; }
 .summary ul, .receipt ul { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
 .summary li, .receipt li { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; font-variant-numeric: tabular-nums; }

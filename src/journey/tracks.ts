@@ -50,12 +50,13 @@ const landscape: Key[] = [
   { g: 7, at: { anchor: "buy-stage" }, scale: 1, rot: TURN(0, 2 * Math.PI + 0.5) },
 ];
 
-// Portrait: copy sits under the cube, so the cube keeps to the upper half and stays smaller.
+// Portrait: copy sits under the cube. In pieces and solve the cube fills an anchor laid out in the space
+// above the copy, so it fits any phone height; the hero keeps fixed spots, a little smaller.
 const portrait: Key[] = landscape.map((k) => {
   if (!Array.isArray(k.at)) return k;
+  if (k.g >= 1 && k.g < 3.1) return { ...k, at: { anchor: k.g < 2 ? "pieces-top" : "solve-top" } };
   const [, y, z] = k.at;
-  const upper = k.g >= 1 && k.g < 3.1; // pieces + solve: cube above the copy
-  return { ...k, at: [0, upper ? 2.6 : y, z], scale: k.scale * (upper ? 0.92 : 0.85) };
+  return { ...k, at: [0, y, z], scale: k.scale * 0.85 };
 });
 
 export const TRACKS: Record<Layout, Key[]> = { landscape, portrait };

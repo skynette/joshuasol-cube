@@ -6,6 +6,8 @@ const anchors: Record<string, [number, number, number]> = {
   "finish-stage": [-1, 0, 0],
   "desk-spot": [0.5, -1, 0],
   "buy-stage": [2, 0.5, 0],
+  "pieces-top": [0, 2.4, 0],
+  "solve-top": [0, 2.5, 0],
 };
 const resolve = (id: string) => anchors[id] ?? [0, 0, 0];
 const LAYOUTS: Layout[] = ["landscape", "portrait"];
@@ -42,6 +44,11 @@ describe("journey tracks", () => {
       expect(key).toBeTruthy();
       expect(poseAt(key.g, layout, resolve).pos).toEqual([5, -2, 0]);
     }
+  });
+
+  it("on phones, sits the cube in the space above the pieces and solve copy", () => {
+    for (const g of [1.15, 1.45, 1.6, 1.9]) expect(poseAt(g, "portrait", resolve).pos, `g=${g}`).toEqual([0, 2.4, 0]);
+    for (const g of [2.05, 2.66, 2.95]) expect(poseAt(g, "portrait", resolve).pos, `g=${g}`).toEqual([0, 2.5, 0]);
   });
 
   it("uses different keyframes for portrait", () => {
