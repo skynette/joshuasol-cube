@@ -1,0 +1,13 @@
+{
+  // The Next.js static export (out/) served as plain files by a Cloudflare Worker.
+  // Deploy: npm run deploy (builds, then uploads out/).
+  "name": "joshuasol-cube",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "cube.joshuasol.com", "custom_domain": true }],
+  "workers_dev": false
+}

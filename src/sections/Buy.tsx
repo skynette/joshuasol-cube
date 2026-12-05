@@ -52,7 +52,7 @@ export function Buy() {
               setOpen(true);
             }}>Add to bag · {formatCents(p.priceCents)}</button>
           </div>
-          <p className={s.small}>Free standard delivery from $50. Demo store: nothing is charged.</p>
+          <p className={s.small}>Free standard delivery from $50. Orders aren&apos;t open yet, so nothing is charged.</p>
           <p className="sr-only" role="status">{note}</p>
         </div>
       </div>

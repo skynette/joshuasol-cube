@@ -11,7 +11,7 @@ async function fillContact(page: Page) {
 }
 
 test.describe("checkout", () => {
-  test("goes from details to a confirmed demo order", async ({ page }) => {
+  test("goes from details to a confirmed test order", async ({ page }) => {
     await seedBag(page, [{ productId: "c3", finish: "black", qty: 1 }]);
     await page.goto("/checkout");
     await expect(page.getByRole("heading", { name: "Where should it go?" })).toBeVisible();
@@ -32,13 +32,13 @@ test.describe("checkout", () => {
     await expect(page.getByTestId("order-total")).toHaveText("$39.00");
     await page.getByRole("button", { name: "Continue to payment" }).click();
 
-    await expect(page.getByText("Demo store · nothing is charged")).toBeVisible();
+    await expect(page.getByText("Orders open soon · nothing is charged")).toBeVisible();
     const card = page.getByLabel("Card number");
     await expect(card).toHaveAttribute("readonly", "");
     await expect(card).toHaveValue("4242 4242 4242 4242");
     await page.getByRole("button", { name: /Place order/ }).click();
 
-    await expect(page.getByRole("heading", { name: /It's on its way/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /You're early/ })).toBeVisible();
     await expect(page.getByTestId("order-number")).toHaveText(/^JSC-[0-9A-HJKMNP-TV-Z]{6}$/);
     const summary = page.getByTestId("order-summary");
     await expect(summary).toContainText("cube 3×3");
@@ -105,7 +105,7 @@ test.describe("checkout", () => {
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("radio", { name: /Express/ })).toBeChecked();
     await page.keyboard.press("Enter");
-    await expect(page.getByText("Demo store · nothing is charged")).toBeVisible();
+    await expect(page.getByText("Orders open soon · nothing is charged")).toBeVisible();
     const placeFocused = () => page.evaluate(() => document.activeElement?.textContent?.includes("Place order") ?? false);
     for (let i = 0; i < 15 && !(await placeFocused()); i++) await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");

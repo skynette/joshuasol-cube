@@ -9,7 +9,8 @@
     "test": "vitest run",
     "e2e": "next build && playwright test",
     "e2e:only": "playwright test",
-    "assets": "/Applications/Blender.app/Contents/MacOS/Blender -b -P blender/export_assets.py && /Applications/Blender.app/Contents/MacOS/Blender -b -P blender/render_stills.py && node scripts/optimize-models.mjs && node scripts/check-assets.mjs"
+    "assets": "/Applications/Blender.app/Contents/MacOS/Blender -b -P blender/export_assets.py && /Applications/Blender.app/Contents/MacOS/Blender -b -P blender/render_stills.py && node scripts/optimize-models.mjs && node scripts/check-assets.mjs",
+    "deploy": "next build && wrangler deploy"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -34,6 +35,7 @@
     "eslint-config-next": "16.5.0",
     "serve": "^14.2.8",
     "typescript": "^5",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "wrangler": "^4.171.0"
   }
 }

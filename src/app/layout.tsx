@@ -8,13 +8,17 @@ const inter = Inter({ variable: "--font-text", subsets: ["latin"], display: "swa
 const interTight = Inter_Tight({ variable: "--font-display", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://cube.joshuasol.com"),
+  alternates: { canonical: "/" },
   title: "joshuasol cube 3×3",
   description: "Twenty-six pieces. One cube. The joshuasol cube range, from 2×2 to megaminx.",
   openGraph: {
     title: "joshuasol cube 3×3",
-    description: "A speedcube that turns light and stops where you mean it to. A demo store: nothing is sold.",
+    description: "A speedcube that turns light and stops where you mean it to. Orders open soon.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "The joshuasol cube 3×3" }],
     type: "website",
+    url: "https://cube.joshuasol.com",
+    siteName: "joshuasol",
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };

@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# joshuasol cube
 
-## Getting Started
+The store for the joshuasol speedcube range, live at [cube.joshuasol.com](https://cube.joshuasol.com).
 
-First, run the development server:
+One page, one cube. As you scroll, the 3×3 lifts out of its box, breaks into its 26 pieces, solves itself, joins the rest of the range, swaps finishes, lands on a desk and ends at the picker. With reduced motion or no WebGL, the page shows rendered stills instead.
+
+Orders aren't open yet. The bag and checkout work, but no payment provider is connected and nothing is charged.
+
+## Stack
+
+- Next.js 16 (App Router, static export), React 19
+- three.js through React Three Fiber and drei
+- Lenis smooth scroll on the GSAP ticker
+- Blender for every model and still (`blender/`)
+- Vitest and Playwright (axe, throttled-phone budgets)
+- Cloudflare Workers static assets for hosting
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # unit tests
+npm run e2e        # production build + Playwright
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To check the production build locally: `npm run build && npx serve out`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run deploy     # next build, then wrangler deploy of out/ to cube.joshuasol.com
+```
 
-## Learn More
+Pushes to `main` also build and deploy through Workers Builds.
 
-To learn more about Next.js, take a look at the following resources:
+## Where things live
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/journey/`: the scroll loop. `useJourney.ts` turns scroll into one number, `g`, and `tracks.ts` maps `g` to every pose of the cube.
+- `src/cube/`: the live 3×3, the box and the range models.
+- `src/sections/`: the page copy and layout, one file per section.
+- `src/bag/`, `src/checkout/`: the bag (saved in localStorage) and the three-step checkout.
+- `src/data/products.ts`: the range, prices and finishes.
+- `blender/`: scripts that build the models and stills. `npm run assets` rebuilds them (needs Blender and the asset folder next to this repo).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Credits for the CC0 assets used in the desk scene are in `public/CREDITS.md`.

@@ -4,7 +4,7 @@ import { formatCents } from "@/lib/money";
 import { Recap } from "./Recap";
 import s from "../checkout.module.css";
 
-// A locked demo card: every field is read-only and pre-filled, so nobody can type a real number in.
+// Payments aren't live yet. A locked test card: every field is read-only and pre-filled, so nobody can type a real number in.
 const CARD = [
   { id: "card-number", label: "Card number", value: "4242 4242 4242 4242", wide: true },
   { id: "card-expiry", label: "Expiry", value: "12 / 34" },
@@ -16,11 +16,11 @@ type Props = { contact: Record<string, string>; total: number; onEdit: () => voi
 export function PaymentStep({ contact, total, onEdit, onPlace, headingRef }: Props) {
   return (
     <form className={s.form} noValidate onSubmit={(e) => { e.preventDefault(); onPlace(); }}>
-      <h1 ref={headingRef} tabIndex={-1}>Pay, sort of.</h1>
+      <h1 ref={headingRef} tabIndex={-1}>Payment</h1>
       <Recap contact={contact} onEdit={onEdit} />
       <div className={s.demoBanner} id="demo-note" role="note">
-        <strong>Demo store · nothing is charged</strong>
-        <span>The card below is a test card and can&apos;t be changed. No payment provider is connected.</span>
+        <strong>Orders open soon · nothing is charged</strong>
+        <span>The card below is a test card and can&apos;t be changed. Card payments aren&apos;t switched on yet.</span>
       </div>
       <div className={`${s.grid} ${s.card}`}>
         {CARD.map((f) => (

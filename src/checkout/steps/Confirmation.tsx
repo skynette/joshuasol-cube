@@ -21,8 +21,8 @@ export function Confirmation({ order, headingRef }: { order: Order; headingRef: 
       <img src={img} alt="" width={420} height={420} className={s.doneImg} />
       <div>
         <p className={s.kicker}>Order <span data-testid="order-number">{order.number}</span></p>
-        <h1 ref={headingRef} tabIndex={-1}>It&apos;s on its way. Well, it would be.</h1>
-        <p className={s.lede}>This is a demo store, so nothing ships and nothing was charged. Here&apos;s what {order.contact.fullName?.split(" ")[0] || "you"} would be getting.</p>
+        <h1 ref={headingRef} tabIndex={-1}>You&apos;re early.</h1>
+        <p className={s.lede}>Orders aren&apos;t open yet, so this one won&apos;t ship and nothing was charged. Here&apos;s what {order.contact.fullName?.split(" ")[0] || "you"} picked.</p>
         <div data-testid="order-summary" className={s.receipt}>
           <ul>
             {order.lines.map((l) => {

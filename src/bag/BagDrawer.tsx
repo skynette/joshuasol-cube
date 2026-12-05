@@ -71,7 +71,7 @@ export function BagDrawer() {
         )}
         <footer className={s.foot}>
           <p className={s.sub}><span>Subtotal</span><span data-testid="bag-subtotal">{formatCents(sub)}</span></p>
-          <p className={s.note}>Delivery is worked out at checkout. Demo store: nothing is charged.</p>
+          <p className={s.note}>Delivery is worked out at checkout. Orders aren&apos;t open yet, so nothing is charged.</p>
           {lines.length > 0 && <Link href="/checkout" className={s.checkout} onClick={() => setOpen(false)}>Check out</Link>}
         </footer>
       </div>

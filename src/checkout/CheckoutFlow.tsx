@@ -125,7 +125,7 @@ export function CheckoutFlow() {
           <div><dt>Delivery</dt><dd>{delivery === 0 ? "Free" : formatCents(delivery)}</dd></div>
           <div className={s.total}><dt>Total</dt><dd data-testid="order-total">{formatCents(total)}</dd></div>
         </dl>
-        <p className={s.demo}>A demo store. No payment is ever taken.</p>
+        <p className={s.demo}>Orders aren&apos;t open yet. No payment is taken.</p>
       </aside>
     </div>
   );
