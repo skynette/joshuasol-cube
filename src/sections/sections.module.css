@@ -163,8 +163,15 @@
 .chipDot { width: 14px; height: 14px; border-radius: 99px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); }
 @media (orientation: portrait) {
   .buy { align-content: start; }
-  .buy .stage { width: min(100%, 26vh); }
+  .buy .stage { width: min(100%, 22vh); }
   .buy .h2 { font-size: 36px; margin-bottom: 4px; }
   .chips { margin-top: 12px; gap: 6px; }
   .chip > span { min-height: 34px; padding: 0 11px; font-size: 13px; }
+  /* phones: each set of chips is one row you swipe, so the add button stays on screen */
+  .buy .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--pad)); padding: 2px var(--pad) 4px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .buy .copy { min-width: 0; }
+  .buy .chips::-webkit-scrollbar { display: none; }
+  .buy .chips > * { flex: none; }
+  .buy .legend { margin-bottom: 6px; }
+  .buy .small { margin-top: 10px; }
 }
