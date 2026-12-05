@@ -1,0 +1,39 @@
+{
+  "name": "joshuasol-cube-store",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint",
+    "test": "vitest run",
+    "e2e": "next build && playwright test",
+    "e2e:only": "playwright test",
+    "assets": "/Applications/Blender.app/Contents/MacOS/Blender -b -P blender/export_assets.py && /Applications/Blender.app/Contents/MacOS/Blender -b -P blender/render_stills.py && node scripts/optimize-models.mjs && node scripts/check-assets.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@gltf-transform/cli": "^4.5.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "serve": "^14.2.8",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  }
+}
