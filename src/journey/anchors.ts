@@ -15,6 +15,11 @@ function toPlane(cx: number, cy: number, cam: Camera, w: number, h: number, out:
 }
 
 const top = new Vector3(), bottom = new Vector3(), mid = new Vector3();
+/** Like resolveAnchor, but null when the element isn't in the page (e.g. the range focus view is closed). */
+export function tryAnchor(id: string, cam: Camera, frameNo: number): Resolved | null {
+  return document.querySelector(`[data-anchor="${id}"]`) ? resolveAnchor(id, cam, frameNo) : null;
+}
+
 export function resolveAnchor(id: string, cam: Camera, frameNo: number): Resolved {
   if (frameNo !== frame) { cache.clear(); frame = frameNo; }
   const hit = cache.get(id);

@@ -37,8 +37,8 @@ const landscape: Key[] = [
   { g: 2.66, at: [-1.9, 0, 0], scale: 1, rot: TURN(0, 2 * Math.PI + 0.45), solve: 1 },
   { g: 2.95, at: [-1.9, 0, 0], scale: 1, rot: TURN(0, 2 * Math.PI + 0.6) },
   // range: shrink into its slot in the lineup
-  { g: 3.1, at: [-0.6, -0.4, 0], scale: 0.7, rot: TURN(0, 2 * Math.PI + 0.3) },
-  { g: 3.4, at: { anchor: "slot-c3" }, scale: 0.82, rot: TURN(0, 2 * Math.PI) },
+  { g: 3.05, at: [-0.6, -0.4, 0], scale: 0.7, rot: TURN(0, 2 * Math.PI + 0.3) },
+  { g: 3.28, at: { anchor: "slot-c3" }, scale: 0.82, rot: TURN(0, 2 * Math.PI) },
   { g: 3.9, at: { anchor: "slot-c3" }, scale: 0.82, rot: TURN(0, 2 * Math.PI) },
   // finishes: back up to full size
   { g: 4.25, at: { anchor: "finish-stage" }, scale: 1, rot: TURN(0, 2 * Math.PI) },
@@ -47,7 +47,7 @@ const landscape: Key[] = [
   { g: 5.25, at: { anchor: "desk-spot" }, scale: 1, rot: DESK_ROT },
   { g: 5.85, at: { anchor: "desk-spot" }, scale: 1, rot: DESK_ROT },
   // buy: rests beside the picker
-  { g: 6.3, at: { anchor: "buy-stage" }, scale: 1, rot: TURN(0, 2 * Math.PI) },
+  { g: 6.15, at: { anchor: "buy-stage" }, scale: 1, rot: TURN(0, 2 * Math.PI) },
   { g: 7, at: { anchor: "buy-stage" }, scale: 1, rot: TURN(0, 2 * Math.PI + 0.5) },
 ];
 

@@ -5,6 +5,7 @@ import { Environment } from "@react-three/drei";
 import type { PerspectiveCamera } from "three";
 import { HeroCube } from "@/cube/HeroCube";
 import { Box } from "@/cube/Box";
+import { RangeModels } from "@/cube/RangeModels";
 import { cameraFor } from "./camera";
 import type { ReactNode } from "react";
 
@@ -50,6 +51,7 @@ export default function Stage({ children }: { children?: ReactNode }) {
         <Environment files="/env/studio.hdr" environmentIntensity={0.95} />
         <HeroCube />
         <Box />
+        <RangeModels />
         {children}
         <Ready />
       </Suspense>

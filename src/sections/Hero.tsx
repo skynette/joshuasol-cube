@@ -6,7 +6,6 @@ export function Hero() {
       <div className={s.sticky}>
         <picture className={s.poster} data-testid="hero-poster">
           <source media="(orientation: portrait)" srcSet="/stills/poster-hero-portrait.webp" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/stills/poster-hero.webp" alt="The joshuasol box on a white plinth" fetchPriority="high" />
         </picture>
         <div className={s.heroCopy} data-out="0.3,0.52">

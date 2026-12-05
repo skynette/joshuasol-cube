@@ -6,13 +6,14 @@ import { BufferGeometry, Float32BufferAttribute, Group, Matrix4, Mesh, MeshStand
 import { cubieMatrices, explodeOffset, explodeTilt, FACE_N, HOMES, SP, type Face } from "./moves";
 import { getLogos, getLooks, type CubeFinish } from "./materials";
 import { poseAt } from "@/journey/tracks";
-import { resolveAnchor } from "@/journey/anchors";
+import { resolveAnchor, tryAnchor } from "@/journey/anchors";
+import { damp, rangeZone, buyWeight, smooth } from "@/journey/weights";
+import type { Resolved } from "@/journey/tracks";
 import { state } from "@/journey/state";
 
 const UP = new Vector3(0, 1, 0);
 const CS = 0.985;
 const FACES = Object.keys(FACE_N) as Face[];
-const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 type Piece = { group: Group; body: Mesh; stickers: { mesh: Mesh; face: Face }[]; logo?: Mesh };
 
@@ -39,6 +40,7 @@ export function HeroCube() {
   const camera = useThree((s) => s.camera);
   const root = useRef<Group>(null);
   const last = useRef({ solve: -1, explode: -1, finish: "" as string });
+  const w = useRef({ sel: 0, away: 0, dim: 0, focus: null as Resolved | null });
 
   const geos = useMemo(() => ({ body: bake(nodes.body), sticker: bake(nodes.sticker), tile: bake(nodes.tile) }), [nodes]);
   const pieces = useMemo<Piece[]>(() => {
@@ -75,16 +77,33 @@ export function HeroCube() {
   const scl = useMemo(() => new Vector3(), []);
   const tq = useMemo(() => new Quaternion(), []);
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, dt) => {
     const g = root.current;
     if (!g) return;
     const f = clock.elapsedTime; // one anchor lookup per element per frame
     const pose = poseAt(state.g, state.layout, (id) => resolveAnchor(id, camera, f));
+    // clicks blend on top of the scroll pose: tapped in the range → to the focus view; another puzzle
+    // picked in the buy section → step aside for it
+    const W = w.current;
+    W.sel = damp(W.sel, state.selected === "c3" ? 1 : 0, 7, dt);
+    W.away = damp(W.away, state.buyPick === "c3" ? 0 : 1, 7, dt);
+    W.dim = damp(W.dim, state.selected && state.selected !== "c3" ? 1 : 0, 9, dt);
+    const focus = tryAnchor("range-focus", camera, f);
+    if (focus) W.focus = focus;
+    const sel = W.sel * rangeZone(state.g);
+    if (sel > 0.001 && W.focus) {
+      const F = W.focus, fit = F.length === 4 ? F[3] : 1;
+      pose.pos = [pose.pos[0] + (F[0] - pose.pos[0]) * sel, pose.pos[1] + (F[1] - pose.pos[1]) * sel, 0];
+      pose.scale += (fit * 0.82 - pose.scale) * sel;
+      pose.rot = [pose.rot[0], pose.rot[1] + sel * clock.elapsedTime * 0.25, pose.rot[2]];
+    }
+    const hide = Math.max(W.away * buyWeight(state.g), W.dim * rangeZone(state.g));
+    g.visible = hide < 0.99;
     g.position.set(pose.pos[0], pose.pos[1], pose.pos[2]);
-    g.scale.setScalar(pose.scale);
+    g.scale.setScalar(pose.scale * (1 - hide * 0.999));
     // drag-to-spin only counts inside the finishes section, faded in and out so it never jumps
-    const w = smooth(4.05, 4.25, state.g) * (1 - smooth(4.85, 5.05, state.g));
-    g.rotation.set(pose.rot[0] + state.spin[0] * w, pose.rot[1] + state.spin[1] * w, pose.rot[2]);
+    const sw = smooth(4.05, 4.25, state.g) * (1 - smooth(4.85, 5.05, state.g));
+    g.rotation.set(pose.rot[0] + state.spin[0] * sw, pose.rot[1] + state.spin[1] * sw, pose.rot[2]);
 
     const L = last.current;
     if (pose.solve !== L.solve || pose.explode !== L.explode) {
