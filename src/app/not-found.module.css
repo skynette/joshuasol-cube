@@ -1,0 +1,10 @@
+.wrap { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 18px; padding: 96px var(--pad); max-width: 72rem; margin: 0 auto; }
+.mark:hover { opacity: 0.7; }
+.mark { transition: opacity 0.2s; position: absolute; top: 20px; left: var(--pad); font: 700 20px/1 var(--font-display); letter-spacing: -0.045em; text-decoration: none; padding: 6px 0; }
+.code { margin: 0; font: 600 clamp(120px, 26vw, 360px)/0.8 var(--font-display); letter-spacing: -0.07em; }
+.code span { display: inline-block; transform: rotate(-12deg); color: var(--accent); }
+.h1 { margin: 12px 0 0; font: 600 clamp(32px, 4.4vw, 60px)/1 var(--font-display); letter-spacing: -0.04em; }
+.p { margin: 0; color: var(--muted); font-size: 18px; max-width: 38ch; }
+.cta { margin-top: 10px; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; transition: transform 0.25s var(--ease-out), box-shadow 0.25s; }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgb(17 17 18 / 0.45); }
+.cta:active { transform: scale(0.97); }

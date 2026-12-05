@@ -48,3 +48,4 @@ next-env.d.ts
 *.blend1
 __pycache__/
 /shots/
+.shots/

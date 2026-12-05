@@ -5,8 +5,8 @@ export function Hero() {
     <section data-section="hero" id="top" className={s.section} style={{ ["--h" as string]: "220vh" }} aria-labelledby="hero-title">
       <div className={s.sticky}>
         <picture className={s.poster} data-testid="hero-poster">
-          <source media="(orientation: portrait)" srcSet="/stills/poster-hero-portrait.webp" />
-          <img src="/stills/poster-hero.webp" alt="The joshuasol box on a white plinth" fetchPriority="high" />
+          <source media="(orientation: portrait)" srcSet="/stills/poster-hero-portrait.webp" width={1080} height={2338} />
+          <img src="/stills/poster-hero.webp" alt="The joshuasol box on a white plinth" fetchPriority="high" width={1920} height={1080} />
         </picture>
         <div className={s.heroCopy} data-out="0.3,0.52">
           <h1 id="hero-title" className={s.heroTitle}><span className={s.eyebrow}>joshuasol</span> cube 3×3</h1>

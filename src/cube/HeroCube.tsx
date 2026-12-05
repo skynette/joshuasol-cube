@@ -103,7 +103,10 @@ export function HeroCube() {
     g.scale.setScalar(pose.scale * (1 - hide * 0.999));
     // drag-to-spin only counts inside the finishes section, faded in and out so it never jumps
     const sw = smooth(4.05, 4.25, state.g) * (1 - smooth(4.85, 5.05, state.g));
-    g.rotation.set(pose.rot[0] + state.spin[0] * sw, pose.rot[1] + state.spin[1] * sw, pose.rot[2]);
+    // idle: a slow sway so the cube never sits dead still; off in the box and on the desk, where it rests
+    const t = clock.elapsedTime, idle = smooth(0.6, 0.9, state.g) * (1 - smooth(5.0, 5.2, state.g) + smooth(5.9, 6.1, state.g));
+    g.rotation.set(pose.rot[0] + state.spin[0] * sw + Math.sin(t * 0.5) * 0.035 * idle, pose.rot[1] + state.spin[1] * sw + Math.sin(t * 0.31) * 0.08 * idle, pose.rot[2]);
+    g.position.y += Math.sin(t * 0.7) * 0.04 * idle * pose.scale;
 
     const L = last.current;
     if (pose.solve !== L.solve || pose.explode !== L.explode) {
